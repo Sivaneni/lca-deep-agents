@@ -1,0 +1,107 @@
+# .gitignore for pushing this `python/` folder as its own repository.
+# Paths are relative to this folder.
+
+# ── Secrets & credentials (never commit) ────────────────────────────────────
+.env
+.env.*
+!.env.example
+.m1_gmail_state.json
+.m1_github_state.json
+.m1_github_token
+m1/gh_auth/.mcp.github.json
+.mcp.generated.json
+**/mcp/credentials/
+credentials/
+credentials.json
+client_secret*.json
+*token*.json
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# ── Python ──────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+.eggs/
+dist/
+build/
+*.whl
+
+# Virtual environments / tooling caches
+.venv/
+venv/
+env/
+ENV/
+.uv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.tox/
+.ipynb_checkpoints/
+
+# ── LangGraph / LangSmith local state ───────────────────────────────────────
+.langgraph_api/
+langsmith_traces/
+*.pckl
+
+# ── Playwright browser profile (contains cookies / logged-in sessions) ──────
+**/browser_profile/
+
+# ── Runtime / generated artifacts ───────────────────────────────────────────
+m2/genre_revenue.png
+m4/output/
+m4/homework_data/
+temp/
+m5/**/mcp/mail_store.json
+m5/sales_assistant/outputs/
+m5/sales_assistant/retrieve/
+m5/sales_assistant/research/
+m5/sales_assistant_sandbox/outputs/
+m5/sales_assistant_sandbox/retrieve/
+m5/sales_assistant_sandbox/research/
+m5/sales_assistant/content_builder/**/*.prompt.txt
+#Uncomment to keep generated content-builder posts/notes out of the repo:
+m5/sales_assistant/content_builder/blogs/
+m5/sales_assistant/content_builder/linkedin/
+m5/sales_assistant/content_builder/tweets/
+m5/sales_assistant/content_builder/research/
+.github/modernize/.runtime/
+graphify-out/
+
+# ── Working docs / archives (from the course repo's ignore list) ────────────
+m5/spec.md
+m5/lessonplan.md
+m1/m1.6_NOTES.md
+m1/archive/
+m1/gmail_auth.py
+m5/archive/
+m5/sales_assistant/agent_sandbox.py
+archive/
+*.bak
+
+# ── Editor / OS / logs ──────────────────────────────────────────────────────
+.claude/
+.agents/
+.vscode/
+.idea/
+.cursor/
+pyrightconfig.json
+*.swp
+*.swo
+*~
+\#*\#
+.#*
+.DS_Store
+Thumbs.db
+*.log
+logs/
+node_modules/

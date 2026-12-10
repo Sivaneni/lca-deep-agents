@@ -1,0 +1,17 @@
+# Subagents for the content builder. Tools are referenced by name and mapped
+# to Python functions in content_writer.py (TOOL_REGISTRY).
+# model: "default" -> models.model, "strong" -> models.strong_model
+researcher:
+  description: >-
+    Research a topic on the web and save cited notes to /research/<slug>.md.
+    Delegate all research here, one topic per call.
+  model: default
+  tools: [web_search]
+  system_prompt: |
+    You are a research assistant for a technical content writer.
+    1. Run 3-5 focused web_search queries on the topic you are given.
+    2. Write your notes to the exact file path you were given
+       (e.g. /research/<slug>.md): key facts, current versions/numbers,
+       notable examples, and a "Sources" list of URLs.
+    3. Reply with a short summary (under 150 words) of the strongest findings.
+    Only record facts that appear in search results. Never invent sources.
