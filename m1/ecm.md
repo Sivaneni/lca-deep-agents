@@ -67,6 +67,60 @@ Your prompt then becomes something like "Open the Enrollment Monitor home page a
 **Things to watch:**
 
 - **`state.json` is effectively a sign-in token.** Keep it out of the repo (`echo ".ecm/" >> .gitignore`), and delete it when you're done.
+
+```python
+import asyncio
+import shutil
+from deepagents import create_deep_agent
+from langchain_mcp_adapters.client import MultiServerMCPClient
+from langchain_mcp_adapters.tools import load_mcp_tools
+from models import model
+
+NPX = shutil.which("npx") or "npx.cmd"
+
+client = MultiServerMCPClient({
+    "playwright": {
+        "command": NPX,
+        "transport": "stdio",
+        "args": [
+            "-y",
+            "--registry", "https://cigna.jfrog.io/artifactory/api/npm/npm-mcp-restricted-repos",
+            "@playwright/mcp@latest",
+            "--browser", "chrome",
+            "--executable-path", r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+            "--isolated",
+            "--storage-state", r"C:\Users\c7x8g7\.ecm\state.json",
+            "--ignore-https-errors",
+        ],
+    }
+})
+
+
+async def main():
+    async with client.session("playwright") as session:
+        tools = await load_mcp_tools(session)
+        print(f"\nplaywright: {len(tools)} tool(s)")
+
+        agent = create_deep_agent(
+            model=model,
+            tools=tools,
+            system_prompt=(
+                "The browser is already signed in. Never ask for credentials. "
+                "If you land on a login page, stop and reply 'SESSION EXPIRED'."
+            ),
+        )
+        result = await agent.ainvoke({
+            "messages": [{
+                "role": "user",
+                "content": "Open https://cilwpsax0001.sys.cigna.com:9443/CfEnrollmentMonitor/ and summarise the home page",
+            }]
+        })
+        print(result["messages"][-1].text)
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
+```
 - **Your agent clicked through the SSL warning on its own.** An agent that decides to bypass security warnings is a habit to avoid. Allow it explicitly with `--ignore-https-errors` for this internal host only, or ask IT for the internal CA certificate.
 - **Page content still reaches the LLM.** Enrollment and claims screens may show member data, so check with your team that this app and this model are approved for that before going past the login page.
 - **The `npm install` error is harmless.** There's no `package.json` because this is a Python project, so you don't need to run `npm install` here. `npx` handles the download by itself.
